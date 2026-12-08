@@ -1,0 +1,29 @@
+---
+name: Playwright Tests
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '25'
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browser
+        run: npx playwright install --with-deps
+      - name: Run playwright Tests
+        run: npx playwright test
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: Playwright-report
+          path: playwright-report/
+          retention-days: 7

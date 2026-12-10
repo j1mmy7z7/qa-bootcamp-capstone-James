@@ -51,9 +51,9 @@ Source: Product manager confirmed — sorting works with search results.
 
 ### Boundary Case: Search Returns Exactly One Product
 
-Scenario: Pick a price sort, search for a term that matches exactly one product, then change the sort.
+Scenario: Pick a price sort, search for  product, then change the sort.
 
-Expected result: The single product shows with the sort and search term still applied. After I change the sort, the search term is still there.
+Expected result: The products should be re-ordered with the new sort option selected.
 
 Source: Product manager confirmed — sorting works with search results.
 

@@ -38,7 +38,7 @@ test('Scenario 1. -- negative should sort products after we reset from search', 
   expect(prices).toEqual([...prices].sort((a, b) => a - b));
 });
 
-test('Scenarion 1 -- boundary should reorder filtered products when changing sort option', async ({ page }) => {
+test('Scenario 1 -- boundary should reorder filtered products when changing sort option', async ({ page }) => {
   test.fixme(true, 'The UI sorts the page when we do it manually, on the test we cant seem to catch the reordered items');
   const sortUI = new SortUIActions(page);
 

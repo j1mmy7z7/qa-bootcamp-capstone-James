@@ -189,7 +189,7 @@ Source: API documentation.
 
 ---
 
-# 4. Short Search Queries in the UI
+# 4. Short Search Queries 
 
 ## UI Tests
 

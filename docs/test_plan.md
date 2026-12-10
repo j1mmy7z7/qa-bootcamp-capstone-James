@@ -59,9 +59,9 @@ Source: Product manager confirmed — sorting works with search results.
 
 ## API Tests
 
-### Positive Case: Search With Price Sort
+### Positive Case: Sort Products by Price
 
-Scenario: Search for pliers sorted by price from low to high.
+Scenario: Retrieve all products sorted by price from lowest to highest.
 
 Expected result: Status 200, and prices go up from lowest to highest.
 
@@ -69,20 +69,21 @@ Source: API documentation.
 
 ### Negative Case: Invalid Sort Field
 
-Scenario: Search for pliers with a sort field that does not exist.
+Scenario: Retrieve products using a sort field that does not exist.
 
-Expected result: Status 200 with the default order, and no 500. I will check the docs to confirm the default order.
-
-Source: API documentation.
-
-### Boundary Case: Sort Search With One Result
-
-Scenario: Search for a term that matches one product, sorted low to high, then high to low.
-
-Expected result: Exactly one result, and it is the same product both times.
+Expected result: Verify that the API handles the invalid sort field without returning a 500 error. Check the documentation to confirm the expected response and default ordering.
 
 Source: API documentation.
 
+### Boundary Case: Sort Products With One Result
+
+Scenario: Retrieve products using a category filter that matches exactly one product, sorted low to high, then high to low.
+
+Expected result: Exactly one result, and it is the same product in both responses.
+
+Source: API documentation.
+
+Note: You need a category containing exactly one product for this test.
 ---
 
 # 2. Category Filter Disappears When Running a Search

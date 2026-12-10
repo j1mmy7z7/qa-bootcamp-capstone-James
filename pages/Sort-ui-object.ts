@@ -20,11 +20,11 @@ export class SortUIActions {
       await this.page.goto('https://practicesoftwaretesting.com')
   }
 
-  async selectHighToLow() {
-    await this.sort.selectOption('price,desc');
+  async selectLowToHigh() {
+    await this.sort.selectOption('price,asc');
   }
-  async isHighToLowSelected() {
-    await expect(this.sort).toHaveValue('price,desc');
+  async isLowToHighSelected() {
+    await expect(this.sort).toHaveValue('price,asc');
   }
 
   async searchForItem(item: string = "hammer") {

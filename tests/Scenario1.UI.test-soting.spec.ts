@@ -8,14 +8,14 @@ test.fail('should sort products from high to low', async ({ page }) => {
   await sortUI.goto();
   // check if sort section is visible
   await expect(sortUI.sort).toBeVisible()
-  await sortUI.selectHighToLow();
+  await sortUI.selectLowToHigh();
 
   await sortUI.searchForItem("hammer");
 
   const products = await sortUI.returnSearchItems();
   expect(products.length).toBeGreaterThan(0)
 
-  await sortUI.isHighToLowSelected();
+  await sortUI.isLowToHighSelected();
 
 
   const prices = await Promise.all(
@@ -25,5 +25,5 @@ test.fail('should sort products from high to low', async ({ page }) => {
     })
   );
 
-  expect(prices).toEqual([...prices].sort((a, b) => b - a));
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
 });

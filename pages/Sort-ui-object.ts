@@ -8,6 +8,7 @@ export class SortUIActions {
   readonly sort: Locator;
   readonly searchResults: Locator;
   readonly pageProduct: Locator;
+  readonly searchProducts: Locator;
 
 
   constructor(page: Page) {
@@ -18,6 +19,9 @@ export class SortUIActions {
     this.searchResults = page.locator('[data-test="search_completed"]');
     this.searchReset = page.getByRole('button', { name: 'X' })
     this.pageProduct = page.getByRole('link').filter({
+      has: page.locator('[data-test="product-price"]')
+    });
+    this.searchProducts = this.searchResults.getByRole('link').filter({
       has: page.locator('[data-test="product-price"]')
     });
   }
@@ -56,11 +60,35 @@ export class SortUIActions {
   }
 
   async returnSearchItems() {
-    const products = this.searchResults.getByRole('link');
-    await expect(products.first()).toBeVisible();
-    return products.all();
+    await expect(this.searchProducts.first()).toBeVisible();
+    return this.searchProducts.all();
   }
 
+  async returnSearchPrices() {
+    const products = await this.returnSearchItems();
+    expect(products.length).toBeGreaterThan(0);
 
+    return Promise.all(
+      products.map(async product => {
+        const priceText = await product.locator('[data-test="product-price"]').innerText();
+        return Number(priceText.replace('$', ''));
+      })
+    );
+  }
+
+  async returnSearchProducts() {
+    await expect(this.searchProducts.first()).toBeVisible();
+    return this.searchProducts.all();
+  }
+
+  async returnSearchProductPrices() {
+    const products = await this.returnSearchProducts();
+    return Promise.all(
+      products.map(async product => {
+        const priceText = await product.locator('[data-test="product-price"]').innerText();
+        return Number(priceText.replace('$', ''));
+      })
+    );
+  }
 
 }

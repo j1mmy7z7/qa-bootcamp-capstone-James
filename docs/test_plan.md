@@ -92,19 +92,29 @@ Note: You need a category containing exactly one product for this test.
 
 ### Positive Case: Category Filter Persists During Search
 
-Scenario: Select the category Hand Tools, then search for "hammer".
+Scenario: Select the Hand Tools category, then search for "hammer".
 
 Expected result: Only Hand Tools hammers appear. The category section stays visible, and Hand Tools remains selected.
 
 Source: Product manager confirmed — search, category and price filters can be combined; all apply together.
 
+Result: FAIL. Hammer results were shown, but the Hand Tools category was deselected after the search.
+Evidence:
+![Before - Hand Tools selected and hammer search entered](../Evidence/scenario-2-case-1-before.png)
+![After - hammer results shown but Hand Tools deselected](../Evidence/scenario-2-case-1-after.png)
+
 ### Negative Case: Search Results Include Products From Another Category
 
-Scenario: Select the Hand Saw category, then search for "saw", a word that also exists in the Saw category. Wood Saw (12.18) is in Hand Saw, and Circular Saw (80.19) is in Saw.
+Scenario: Select the Hand Saw category, then search for "saw". (Wood Saw, 12.18, is in Hand Saw; Circular Saw, 80.19, is in Saw.)
 
-Expected result: Only Wood Saw appears. Circular Saw does not, and the Hand Saw category stays selected.
+Expected result: Only Wood Saw appears. Circular Saw does not appear, and the Hand Saw category stays selected.
 
 Source: Product manager confirmed — search, category and price filters can be combined; all apply together.
+
+Result: FAIL. Circular Saw was visible in the results even though Hand Saw was the selected category.
+Evidence:
+![Before - Hand Saw category selected](../Evidence/scenario-2-case-2-before.png)
+![After - Circular Saw visible in search results](../Evidence/scenario-2-case-2-after.png)
 
 ### Boundary Case: Search Returns No Results Within Selected Category
 
@@ -113,6 +123,12 @@ Scenario: Select a category containing exactly one product, then search for a te
 Expected result: A "no results found" message appears. The category stays selected, and the user can switch or clear it without restarting the search.
 
 Source: Product manager confirmed — search, category and price filters can be combined; all apply together.
+
+Result: FAIL. Products outside the intended category constraint were visible (other wood products shown), so the category filter did not constrain results.
+Evidence:
+![Before - category selected before search/filter action](../Evidence/scenario-2-case-3-before.png)
+![After - other wood products visible](../Evidence/scenario-2-case-3-after.png)
+Note: Confirm the exact category and search term used for this boundary run; the observed behavior indicates a filter leak.
 
 ## API Tests
 

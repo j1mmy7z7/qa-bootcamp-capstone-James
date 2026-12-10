@@ -41,15 +41,15 @@ Expected result: Pliers are ordered from lowest to highest price, and the sort s
 
 Source: Product manager confirmed — sorting works with search results.
 
-### Negative Case: Sort Is Not Reset After an Empty Search
+### Negative Case: Sort Is Not Reset After  Search
 
-Scenario: Pick "Price: Low to High", search for something with no results, then clear the search box.
+Scenario: Pick "Price: Low to High", search for any prodduct  results, then clear the search box.
 
 Expected result: The sort still says "Price: Low to High" and I can see it applied to the full list. It should not jump back to the default sort.
 
 Source: Product manager confirmed — sorting works with search results.
 
-### Boundary Case: Search Returns Exactly One Product
+### Boundary Case: Search for products and reset the sort
 
 Scenario: Pick a price sort, search for  product, then change the sort.
 

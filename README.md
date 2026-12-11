@@ -1,71 +1,80 @@
-# QA Bootcamp Week 2 Starter
+# QA Bootcamp Capstone — Toolshop Tests
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+Playwright tests for the Toolshop practice site (`practicesoftwaretesting.com`), covering UI and API behaviour.
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
+## Prerequisite
 
-There are no tests in this repo. You will write them during the week.
+- [Node.js](https://nodejs.org/) (LTS version)
 
-## Prerequisites
+## Run the Tests
 
-Install these before you start:
+Run these three commands from the project folder:
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
-## Setup
+The site and API URLs default to the practice site, so `.env` is optional for local runs. Copy `.env.example` to `.env` only if you need different URLs.
 
-Run these steps in order from a terminal.
+## Run Individual Tests
 
-1. Clone the repo and open the folder:
+Run one test file:
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+```bash
+npx playwright test tests/Scenario-1-API.test-sorting.spec.ts
+npx playwright test tests/Scenario-1-UI.test-sorting.spec.ts
+npx playwright test tests/Scenario-4-API.test-short-query.spec.ts
+```
 
-2. Install the dependencies:
+## Run with Tracing
 
-   ```bash
-   npm install
-   ```
+Turn tracing on for a run:
 
-3. Install the Chromium browser for Playwright:
+```bash
+npx playwright test --trace on
+npx playwright test tests/Scenario-4-API.test-short-query.spec.ts --trace on
+```
 
-   ```bash
-   npx playwright install chromium
-   ```
+Leave `--trace on` off for normal runs; use it when you need to debug a failure.
 
-4. Copy `.env.example` to `.env`:
+## Open a Trace
 
-   ```bash
-   cp .env.example .env
-   ```
+Each run saves the trace in `test-results/`, in a folder named after the test:
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+```bash
+npx playwright show-trace test-results/<test-folder>/trace.zip
+```
 
-5. Check that your setup works:
+Replace `<test-folder>` with the folder shown in the terminal. You can also open <https://trace.playwright.dev> and upload the `trace.zip` file.
 
-   ```bash
-   npm run check
-   ```
+## What the Suite Covers
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+- **Scenario 1 — Sort before search**
+  - UI: positive and negative cases
+  - API: positive, negative and boundary cases
+- **Scenario 4 — Short search queries (API):** one-character, two-character and empty queries
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+## What It Doesn't Cover
 
-## Folders
+- **Scenario 2 — Category filter:** tested by hand only; no automated tests.
+- Scenario 2 API, Scenario 3 (UI and API), and Scenario 4 UI are skipped.
+- Chromium only.
+- No pagination testing, no login, and no create/update/delete (read-only tests).
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+## Known Defects (Expected Failures)
 
-## Scripts
+These tests use `test.fail`, so they pass while the bug is present:
 
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+- Scenario 1 UI: the chosen sort is dropped after a search.
+- Scenario 1 UI: the sort is not applied after clearing a search.
+- Scenario 1 API: an invalid sort field returns `500` instead of `404`.
+
+The Scenario 1 UI boundary test is marked `test.fixme` (a synchronization issue), so it is skipped.
+
+See `docs/defects.md` for the full list, including the manual Scenario 2 defects.
+
+## Continuous Integration
+
+GitHub Actions runs `npm test` on every push and pull request to `main` or `master`.

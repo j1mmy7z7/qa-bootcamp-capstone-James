@@ -30,6 +30,7 @@ Risk table
 | API supports `page=` without clear search pagination controls in the UI | low | Low | Users browsing search results in the UI may not see or navigate pages consistently with the API's `page=` parameter | Ask the API for the next page of results and compare it with what I can reach in the UI |
 
 # 1. Sort Chosen Before Searching Gets Dropped
+- UI tests are automated for the positive and negative cases. The boundary test is skipped (`test.fixme`) because of a synchronization issue.
 
 ## UI Tests
 
@@ -41,9 +42,9 @@ Expected result: Pliers are ordered from lowest to highest price, and the sort s
 
 Source: Product manager confirmed — sorting works with search results.
 
-### Negative Case: Sort Is Not Reset After  Search
+### Negative Case: Sort Is Not Reset After Search
 
-Scenario: Pick "Price: Low to High", search for any prodduct  results, then clear the search box.
+Scenario: Pick "Price: Low to High", search for any product, then clear the search box.
 
 Expected result: The sort still says "Price: Low to High" and I can see it applied to the full list. It should not jump back to the default sort.
 
@@ -51,13 +52,15 @@ Source: Product manager confirmed — sorting works with search results.
 
 ### Boundary Case: Search for products and reset the sort
 
-Scenario: Pick a price sort, search for  product, then change the sort.
+Scenario: Pick a price sort, search for a product, then change the sort.
 
 Expected result: The products should be re-ordered with the new sort option selected.
 
 Source: Product manager confirmed — sorting works with search results.
 
 ## API Tests
+
+- API tests for this scenario are automated.
 
 ### Positive Case: Sort Products by Price
 
@@ -87,6 +90,8 @@ Note: You need a category containing exactly one product for this test.
 ---
 
 # 2. Category Filter Disappears When Running a Search
+
+- This scenario was tested manually. Evidence is attached below.
 
 ## UI Tests
 
@@ -132,6 +137,8 @@ Note: Confirm the exact category and search term used for this boundary run; the
 
 ## API Tests
 
+- API tests for this scenario were skipped.
+
 ### Positive Case: Filter Products by Category
 
 Scenario: Send a products request with the Hand Tools category applied.
@@ -160,6 +167,8 @@ Source: API documentation.
 
 # 3. Price Range Resets
 
+- UI tests for this scenario were skipped.
+
 ## UI Tests
 
 ### Positive Case: Price Range Stays After Search
@@ -179,6 +188,8 @@ Expected result: I see a "no results found" message. Nothing over 10 should show
 Source: Product manager confirmed — search, category and price filters can be combined; all apply together.
 
 ## API Tests
+
+- API tests for this scenario were skipped.
 
 ### Positive Case: Search With a Price Range
 
@@ -206,7 +217,9 @@ Source: API documentation.
 
 ---
 
-# 4. Short Search Queries 
+# 4. Short Search Queries
+
+- UI tests for this scenario were skipped.
 
 ## UI Tests
 
@@ -236,6 +249,8 @@ Source: Product manager confirmed — a 2-character query can match any item, bu
 
 ## API Tests
 
+- API tests for this scenario are automated.
+
 ### Positive Case: Two-Character Query Matches Anywhere in the Name
 
 Scenario: Send a search request with a 2-character query that appears in the middle of a product name, not just at the start.
@@ -252,9 +267,9 @@ Expected result: Status 200 with all products whose names contain that character
 
 Source: API documentation.
 
-### Boundary Case: Query With No Matching Name
+### Boundary Case: No Search Query
 
-Scenario: Send a search request with a 2-character query that does not appear in any product name.
+Scenario: Send a search request with no query.
 
 Expected result: Status 200 with an empty list, not an error and not the full catalogue.
 
@@ -303,8 +318,8 @@ I will get the category and product IDs from the API at the start of the test ru
 - The sort chosen before a search is dropped, ignored, or reset by the search.
 - The UI blocking of 1–2-character queries hides results the API can return, without an agreed rule.
 - If any API test fails or key params are not understood.
-- If the API and UI show varying results or functionality like the search endpoint requiring page params and the UI not giving a option
-- If the resuls returned cannot be determined to be correct like search results returning results with page-1 meaning we do not know if there are pages.
+- If the API and UI show varying results or functionality, like the search endpoint requiring page params and the UI not giving an option.
+- If the results returned cannot be determined to be correct like search results returning results with page-1 meaning we do not know if there are pages.
 
 ## I Would Release When...
 
@@ -312,5 +327,5 @@ I will get the category and product IDs from the API at the start of the test ru
 - The price range stays applied and applies immediately after a search.
 - The sort stays applied after a search.
 - The UI and API agree (or the difference is documented and accepted) on 1–2-character search queries.
-- The Test written for this site (all 4 API and UI test sections) pass.
-- The API params are clairified and results returned as expected.
+- The tests written for this site (all 4 API and UI test sections) pass.
+- The API params are clarified and results are returned as expected.

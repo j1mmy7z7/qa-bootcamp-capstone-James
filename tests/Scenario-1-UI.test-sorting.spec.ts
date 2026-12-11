@@ -39,7 +39,7 @@ test('Scenario 1. -- negative should sort products after we reset from search', 
 });
 
 test('Scenario 1 -- boundary should reorder filtered products when changing sort option', async ({ page }) => {
-  test.fixme(true, 'The UI sorts the page when we do it manually, on the test we cant seem to catch the reordered items');
+  test.fixme(true, 'Synchronization issue between the UI re-ordering the products and test using the old order, fixed timeout waits for the DOM to reorder but its not reliable ');
   const sortUI = new SortUIActions(page);
 
   await sortUI.goto();
@@ -50,12 +50,10 @@ test('Scenario 1 -- boundary should reorder filtered products when changing sort
   await sortUI.isLowToHighSelected();
 
   // get the first search result and hold on to it
-  const firstBefore = await sortUI.pageProduct.first().innerText();
-
   await sortUI.selectHighToLow();
   await sortUI.isHighToLowSelected();
 
-  await expect(sortUI.pageProduct.first()).not.toHaveText(firstBefore);
+  await page.waitForTimeout(500);
 
   const prices = await sortUI.returnSearchPrices();
   expect(prices).toEqual([...prices].sort((a, b) => b - a));

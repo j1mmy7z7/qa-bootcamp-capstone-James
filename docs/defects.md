@@ -78,12 +78,12 @@
 - **Environment:** Chromium on Linux, 10 December 2026, https://practicesoftwaretesting.com
 - **Steps to repeat:**
   1. Open https://practicesoftwaretesting.com in Chromium and wait for the product grid to finish loading.
-  2. In the category filter, select **Hand Saw**.
-  3. Confirm **Hand Saw** is the active category and that Wood Saw (12.18) is the only product listed.
-  4. Type `circular` into the search field and submit the search. This term matches Circular Saw (80.19), which belongs to the **Saw** category, not **Hand Saw**.
+  2. In the category filter, select **Tool Belts**.
+  3. Confirm **Tool Belts** is the active category and that Leather toolbelt is the only product listed.
+  4. Type `woord` into the search field and submit the search. This term does not match Leather toolbelt.
   5. Wait for the search results to finish rendering.
-  6. Check whether a "no results found" message appears, whether **Hand Saw** remains selected, and whether any product from another category is visible.
-- **Expected:** A "no results found" message appears because no Hand Saw product matches `circular`; **Hand Saw** remains selected and no other wood products are shown. (source: Product manager confirmed search and category filters combine and both apply; docs/test_plan.md Section 2 boundary case)
-- **Actual:** Other wood products were visible, indicating the category filter did not constrain the results.
-- **Evidence:** Before: ![Hand Saw category selected before search](../Evidence/scenario-2-case-3-before.png) After: ![Other wood products visible after search](../Evidence/scenario-2-case-3-after.png)
+  6. Check whether a "no results found" message appears, whether **Tool Belts** remains selected, and whether any other products are visible.
+- **Expected:** A "no results found" message appears because no Tool Belts product matches `woord`; **Tool Belts** remains selected and no other products are shown. (source: Product manager confirmed search and category filters combine and both apply; docs/test_plan.md Section 2 boundary case)
+- **Actual:** Other products were visible, indicating the category filter did not constrain the results.
+- **Evidence:** Before: ![Tool Belts category selected before search](../Evidence/category%20of%20one.png) After: ![Other products visible after search](../Evidence/scenario-2-case-3-after.png)
 - **Severity:** High — the filter leaks products from other categories, so no-match searches return results outside the selected category.
